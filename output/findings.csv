@@ -1,0 +1,7 @@
+rank,ip,level,score,failed_logins,blocked,ports_blocked,reasons
+1,203.0.113.77,HIGH,8,17,23,5,17 failed logins (possible brute force); logged in as admin on vpn01 at 2026-10-12 14:51:00 after failing (possible compromise); 23 blocked connections; on the suspicious IP list
+2,203.0.113.55,HIGH,5,20,78,1,20 failed logins (possible brute force); 78 blocked connections; on the suspicious IP list
+3,203.0.113.90,HIGH,5,0,20,20,20 blocked connections; blocked on 20 different ports (possible port scan); on the suspicious IP list
+4,198.51.100.23,HIGH,5,46,1,1,46 failed logins (possible brute force); caused 5 account lockouts; on the suspicious IP list
+5,198.51.100.77,MEDIUM,3,0,22,4,22 blocked connections; on the suspicious IP list
+6,198.51.100.18,LOW,1,0,1,1,on the suspicious IP list

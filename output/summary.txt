@@ -1,0 +1,81 @@
+SECURITY LOG INVESTIGATION SUMMARY
+==================================
+firewall.log: 900 lines, 8 bad lines skipped
+authentication.log: 520 lines, 6 bad lines skipped
+
+FIREWALL
+Allowed: 522   Blocked: 370
+Unique source IPs: 202
+Top blocked source IPs:
+  203.0.113.55: 78
+  203.0.113.77: 23
+  198.51.100.77: 22
+  203.0.113.90: 20
+  192.168.1.34: 5
+Most blocked ports:
+  port 22: 80
+  port 443: 39
+  port 8080: 35
+  port 80: 32
+  port 53: 31
+
+AUTHENTICATION
+Successful logins: 313   Failed logins: 163   Account locks: 5
+Top failed login IPs:
+  198.51.100.23: 46
+  203.0.113.55: 20
+  203.0.113.77: 17
+  192.168.1.20: 4
+  192.168.1.30: 3
+Most targeted usernames:
+  admin: 52
+  svc_backup: 28
+  root: 15
+  bob: 14
+  carol: 14
+Account lockouts:
+  2026-10-12 17:00:00 user=admin src=198.51.100.23 host=vpn01
+  2026-10-13 17:00:00 user=admin src=198.51.100.23 host=vpn01
+  2026-10-14 17:00:00 user=admin src=198.51.100.23 host=vpn01
+  2026-10-15 17:00:00 user=admin src=198.51.100.23 host=vpn01
+  2026-10-16 17:00:00 user=admin src=198.51.100.23 host=vpn01
+
+FINDINGS (highest risk first)
+1. [HIGH] 203.0.113.77 (score 8)
+     - 17 failed logins (possible brute force)
+     - logged in as admin on vpn01 at 2026-10-12 14:51:00 after failing (possible compromise)
+     - 23 blocked connections
+     - on the suspicious IP list
+2. [HIGH] 203.0.113.55 (score 5)
+     - 20 failed logins (possible brute force)
+     - 78 blocked connections
+     - on the suspicious IP list
+3. [HIGH] 203.0.113.90 (score 5)
+     - 20 blocked connections
+     - blocked on 20 different ports (possible port scan)
+     - on the suspicious IP list
+4. [HIGH] 198.51.100.23 (score 5)
+     - 46 failed logins (possible brute force)
+     - caused 5 account lockouts
+     - on the suspicious IP list
+5. [MEDIUM] 198.51.100.77 (score 3)
+     - 22 blocked connections
+     - on the suspicious IP list
+6. [LOW] 198.51.100.18 (score 1)
+     - on the suspicious IP list
+
+BAD LINES SKIPPED
+  firewall.log line 308: 2026-10-13 09:44:11 BLOCKED src= dst=10.0.0.8 proto=TCP port=22
+  firewall.log line 487: 2026-10-14 11:00:00 ALLOWED src=192.168.1.24 dst= proto=TCP port=443 bytes=500
+  firewall.log line 623: 2026-10-15 12:00:00 UNKNOWN src=192.168.1.14 dst=10.0.0.9 proto=TCP port=9999 bytes=123
+  firewall.log line 633: 2026-10-15 13:22:11 BLOCKED src=not_an_ip dst=10.0.0.9 proto=TCP port=22 bytes=0
+  firewall.log line 754: 2026-10-16 08:00:00 ALLOWED src=192.168.1.12 dst=10.0.0.8 proto=TCP port=notaport bytes=250
+  firewall.log line 898: MALFORMED LINE - missing timestamp and fields
+  firewall.log line 899: 2026-10-14 BADTIME BLOCKED src=203.0.113.41 dst=10.0.0.9 proto=TCP port=80 bytes=0
+  firewall.log line 900: 
+  authentication.log line 249: 2026-10-14 09:00:00 LOGIN_FAILED user= src=198.51.100.88 host=web01 method=password
+  authentication.log line 424: 2026-10-16 10:00:00 LOGIN_FAILED user=admin src=not_an_ip host=vpn01 method=password
+  authentication.log line 432: 2026-10-16 11:30:00 UNKNOWN user=bob src=192.168.1.22 host=app01 method=password
+  authentication.log line 518: MALFORMED AUTH LINE
+  authentication.log line 519: 2026-10-15 BADTIME LOGIN_SUCCESS user=alice src=192.168.1.20 host=web01 method=sso
+  authentication.log line 520: 
